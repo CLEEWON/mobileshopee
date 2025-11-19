@@ -95,9 +95,18 @@ class CartPage extends StatelessWidget {
           }
           return ListView.builder(
             itemCount: value.items.length,
-            itemBuilder: (context, index) => ListTile(
-              title: Text(value.items[index].nama),
-            ),
+            itemBuilder: (context, index) {
+              final item = value.items[index];
+              return ListTile(
+                title: Text(item.nama),
+                trailing: IconButton(
+                  icon: Icon(Icons.delete, color: Colors.red),
+                  onPressed: () {
+                    Provider.of<CartModel>(context, listen: false).removeAt(index);
+                  },
+                ),
+              );
+            },
           );
         },
       ),

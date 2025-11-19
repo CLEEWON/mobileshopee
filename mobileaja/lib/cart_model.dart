@@ -14,4 +14,14 @@ class CartModel extends ChangeNotifier {
     _items.add(product);
     notifyListeners();
   }
+
+    void remove(Product product) {
+    _items.remove(product);
+    notifyListeners();
+  }
+
+  void removeAt(int index) {
+    _items.removeAt(index);
+    notifyListeners();
+  }
 }
